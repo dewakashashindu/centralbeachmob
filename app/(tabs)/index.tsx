@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { ReadableText as Text } from '../../components/ReadableText';
 import { AppAlert } from '../../services/appAlert';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,6 +8,17 @@ import { Alert, Animated, Easing, Image, ScrollView, StatusBar, StyleSheet, Touc
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getHomeLayout } from '../../constants/homeLayout';
 import { AuthColors, useAuthTheme } from '../../constants/authTheme';
+=======
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Easing, Image, ScrollView, StatusBar, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ReadableText as Text } from '../../components/ReadableText';
+import { AuthColors, useAuthTheme } from '../../constants/authTheme';
+import { getHomeLayout } from '../../constants/homeLayout';
+import { AppAlert } from '../../services/appAlert';
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
 import { useAuthStore } from '../../services/authStore';
 import { useCartStore } from '../../services/cartStore';
 import { useMenuSessionStore } from '../../services/menuSessionStore';
@@ -139,14 +151,22 @@ export default function HomeScreen() {
     {
       title: 'KDS',
       subtitle: 'Kitchen Display',
+<<<<<<< HEAD
       visible: false,
+=======
+      visible: true,
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
       route: '/Screens/KDSHomeScreen',
       ionIcon: 'flame-outline',
     },
     {
       title: 'BDS',
       subtitle: 'Bar Display',
+<<<<<<< HEAD
       visible: false, // Hide from Home screen, but still accessible via BottomBar
+=======
+      visible: true, // Hide from Home screen, but still accessible via BottomBar
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
       route: '/Screens/BDSHomeScreen',
       ionIcon: 'wine-outline',
     },
@@ -170,8 +190,13 @@ export default function HomeScreen() {
           <HomeEntry index={0}>
             <View style={styles.headerTop}><Text style={styles.workspaceLabel}>STAFF WORKSPACE</Text><View style={styles.avatar}><Text style={styles.initials}>{initials}</Text></View></View>
             <View style={styles.logoRow}>
+<<<<<<< HEAD
               <Image source={isDark ? require('../../assets/images/centralbeach-dark.png') : require('../../assets/images/centralbeach-light.png')} style={[styles.logo, { width: layout.split ? 65 : 57, height: layout.split ? 77 : 66 }]} resizeMode="contain" accessible accessibilityLabel="Centralbeach Mirissa" />
               <Text style={styles.brandName}>CENTRALBEACH MIRISSA</Text>
+=======
+              <Image source={require('../../assets/images/millamirissa.png')} style={[styles.logo, { width: layout.split ? 65 : 57, height: layout.split ? 77 : 66 }]} resizeMode="contain" accessible accessibilityLabel="Mila Mirissa" />
+              <Text style={styles.brandName}>MILA MIRISSA</Text>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
             </View>
           </HomeEntry>
           <HomeEntry index={1}>
@@ -189,7 +214,11 @@ export default function HomeScreen() {
               {modules.map((item, index) => <HomeTile key={item.title} title={item.title} subtitle={item.subtitle} icon={item.ionIcon} index={Math.min(index + 3, 6)} colors={C} width={layout.cardWidth} minHeight={layout.cardMinHeight} onPress={() => openCard(item)} />)}
             </View>
           </View>
+<<<<<<< HEAD
           <HomeEntry index={6}><View style={styles.footerRow}><View style={styles.footerLine} /><Text style={styles.footerText}>CENTRALBEACH MIRISSA · MADE FOR SERVICE</Text><View style={styles.footerLine} /></View></HomeEntry>
+=======
+          <HomeEntry index={6}><View style={styles.footerRow}><View style={styles.footerLine} /><Text style={styles.footerText}>MILA MIRISSA · MADE FOR SERVICE</Text><View style={styles.footerLine} /></View></HomeEntry>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
         </View>
       </ScrollView>
     </SafeAreaView>

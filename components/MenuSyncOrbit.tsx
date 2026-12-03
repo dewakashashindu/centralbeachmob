@@ -20,7 +20,11 @@ export default function MenuSyncOrbit({ progress, stage }: { progress: number; s
     <View style={[s.overlay, { backgroundColor: isDark ? 'rgba(8,6,4,0.70)' : 'rgba(63,48,29,0.30)' }]} accessibilityViewIsModal>
       <View style={[s.card, { maxHeight: Math.max(140, height - 48) }]}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.content} bounces={false}>
+<<<<<<< HEAD
           <Text style={s.eyebrow}>CENTRALBEACH MIRISSA / DAILY MENU UPDATE</Text>
+=======
+          <Text style={s.eyebrow}>MILA MIRISSA / DAILY MENU UPDATE</Text>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
           <View style={s.visual} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <Svg width={142} height={142} viewBox="0 0 142 142" style={s.ring}>
               <Circle cx={71} cy={71} r={64} fill="none" stroke={colors.surfaceAlt} strokeWidth={4} />
@@ -32,7 +36,11 @@ export default function MenuSyncOrbit({ progress, stage }: { progress: number; s
             <View style={[s.orbit, { transform: [{ rotate: `${target * 3.6}deg` }] }]}>
               <View style={s.orbitDot} />
             </View>
+<<<<<<< HEAD
             <View style={s.logoPlate}><Image source={isDark ? require('../assets/images/centralbeach-symbol-dark.png') : require('../assets/images/centralbeach-symbol-light.png')} resizeMode="contain" style={s.logo} /></View>
+=======
+            <View style={s.logoPlate}><Image source={require('../assets/images/millamirissa.png')} resizeMode="contain" style={s.logo} /></View>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
             <View style={s.percentPill}><Text style={s.percentText}>{Math.floor(target)}%</Text></View>
           </View>
           <Text style={s.title}>Preparing your workspace.</Text>
@@ -60,7 +68,11 @@ const styles = (c: AuthColors) => StyleSheet.create({
   visual: { width: 160, height: 165, marginTop: 23, alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute' }, orbit: { position: 'absolute', width: 158, height: 158, alignItems: 'center' },
   orbitDot: { width: 11, height: 11, borderRadius: 6, backgroundColor: c.accent, borderWidth: 3, borderColor: c.surface },
+<<<<<<< HEAD
   logoPlate: { width: 75, height: 75, borderRadius: 38, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+=======
+  logoPlate: { width: 75, height: 75, borderRadius: 38, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
   logo: { width: 62, height: 62 },
   percentPill: { position: 'absolute', bottom: 0, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 16 },
   percentText: { color: c.primary, fontSize: 11, fontWeight: '700' },

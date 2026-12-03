@@ -16,7 +16,10 @@ import { performLogout } from '../../services/sessionActions';
 import { useAppSettingsStore } from '../../services/appSettings';
 import { consumeCustomerPrompt } from '../../services/customerPromptStore';
 import BillPrintPreview from '../../components/BillPrintPreview';
+<<<<<<< HEAD
 import { exportBillPdf, validatePdfPreferences } from '../../services/billPdf';
+=======
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
 import { BillReceipt, validateBillReceipt } from '../../services/billReceipt';
 import { PrinterPreferences, readPrinterPreferences, validatePrinterPreferences } from '../../services/printerPreferences';
 import { androidPrinterAvailable, printAndroidBill } from '../../services/androidPrinter';
@@ -296,8 +299,14 @@ export default function BillingScreen() {
   const prepareBillPrint = async () => {
     if(printInFlight.current)return;
     if(isBillChanged){AppAlert.alert('Unsaved Changes','Please save your changes before printing this bill.');return;}
+<<<<<<< HEAD
     const preferences=readPrinterPreferences();const error=validatePdfPreferences(preferences);
     if(error){
+=======
+    if(!androidPrinterAvailable()){AppAlert.alert('Android printer build required','Install the updated Android APK to print. This transport is not available on iOS or Expo Go.');return;}
+    const preferences=readPrinterPreferences();const error=validatePrinterPreferences(preferences);
+    if(error || (preferences.connection==='bluetooth'&&!preferences.bluetoothIdentifier)){
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
       AppAlert.alert('Printer Settings',error||'Select and save a printer first.',[{text:'Cancel',style:'cancel'},{text:'Open Settings',onPress:()=>router.push('/Screens/printer-settings')}]);return;
     }
     printInFlight.current=true;setPrintBusy(true);
@@ -308,6 +317,7 @@ export default function BillingScreen() {
     } catch(error){if(printFocused.current)AppAlert.alert('Bill not ready',error instanceof Error?error.message:'Could not prepare the POS bill.');}
     finally{printInFlight.current=false;setPrintBusy(false);}
   };
+<<<<<<< HEAD
   const exportPreparedPdf = async () => {
     if(printInFlight.current || !preparedPrint)return;
     const job=preparedPrint;
@@ -329,6 +339,11 @@ export default function BillingScreen() {
     if(!androidPrinterAvailable()){AppAlert.alert('Android printer build required','Install the updated Android APK to print. You can export a PDF without a printer.');return;}
     const printerError=validatePrinterPreferences(preparedPrint.preferences);
     if(printerError || (preparedPrint.preferences.connection==='bluetooth'&&!preparedPrint.preferences.bluetoothIdentifier)){AppAlert.alert('Printer Settings',printerError||'Select and save a Bluetooth printer first.');return;}
+=======
+  const sendBillPrint = async () => {
+    if(printInFlight.current||!preparedPrint)return;
+    if(printStateChanged.current){setPreparedPrint(null);AppAlert.alert('Bill changed','Save your changes and prepare a new preview.');return;}
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
     const job=preparedPrint;printInFlight.current=true;setPrintBusy(true);
     try {
       await printAndroidBill(job.preferences,job.bill,async()=>{
@@ -1862,7 +1877,11 @@ const goBack = useCallback(() => {
       <View style={s.fixedInfo}>
         <View style={s.logoContainer}>
           <Image
+<<<<<<< HEAD
             source={isDark ? require('../../assets/images/centralbeach-dark.png') : require('../../assets/images/centralbeach-light.png')}
+=======
+            source={require('../../assets/images/millamirissa.png')}
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
             style={s.logo}
             resizeMode="contain"
           />
@@ -2211,8 +2230,11 @@ const goBack = useCallback(() => {
               <BillPrintPreview bill={preparedPrint.bill} preferences={preparedPrint.preferences}/></>}
               <Text style={{color:OperationalColors.muted,lineHeight:20}}>Posted POS items only. Print does not save, settle or close this bill. Check the receipt before retrying an interrupted print.</Text>
             </ScrollView>
+<<<<<<< HEAD
             <Text style={{color:OperationalColors.muted,fontSize:12,marginTop:8}}>PDF uses saved paper width, font, scale, margins and feed spacing. No printer connection needed. Auto-cut does not apply to PDF.</Text>
             <TouchableOpacity disabled={printBusy} onPress={exportPreparedPdf} style={{borderWidth:1,borderColor:OperationalColors.primary,padding:14,borderRadius:10,alignItems:'center',marginTop:12,opacity:printBusy?0.6:1}}><Text style={{color:OperationalColors.primary,fontWeight:'700'}}>{printBusy?'Please wait…':'Export PDF'}</Text></TouchableOpacity>
+=======
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
             <TouchableOpacity disabled={printBusy} onPress={sendBillPrint} style={{backgroundColor:OperationalColors.primary,padding:16,borderRadius:10,alignItems:'center',marginTop:12,opacity:printBusy?0.6:1}}><Text style={{color:'#fff',fontWeight:'700'}}>{printBusy?'Connecting / Printing…':'Confirm & Print'}</Text></TouchableOpacity>
             <TouchableOpacity disabled={printBusy} onPress={()=>setPreparedPrint(null)} style={{padding:14,alignItems:'center'}}><Text style={{color:OperationalColors.primary}}>Cancel</Text></TouchableOpacity>
           </View>
@@ -3726,7 +3748,11 @@ function getDynamicStyles(width: number, height: number, bottomInset: number, Op
       customerButton: { width:34,minHeight:38,borderWidth:1,borderColor:OperationalColors.border,borderRadius:10,backgroundColor:OperationalColors.surface,alignItems:'center' as const,justifyContent:'center' as const },
       fixedInfo: { paddingTop:22,paddingBottom:24,paddingHorizontal:25,backgroundColor:OperationalColors.canvas },
       logoContainer: { alignItems:'center' as const,marginBottom:16 },
+<<<<<<< HEAD
       logo: { width:96,height:96 },
+=======
+      logo: { width:48,height:67 },
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
       tableNumber: { fontSize:23,fontWeight:'700' as const,letterSpacing:-0.7,color:OperationalColors.text,textAlign:'center' as const,marginBottom:9 },
       dateText: { fontSize:10,color:OperationalColors.muted,textAlign:'center' as const,marginTop:12 },
       billItemBlock: { backgroundColor:OperationalColors.surface,borderWidth:1,borderColor:OperationalColors.border,borderRadius:12,padding:15,marginBottom:10 },

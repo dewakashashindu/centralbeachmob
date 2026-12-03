@@ -29,7 +29,11 @@ export default function AuthFormLayout({ children, padding = 26, onBack, shakeOf
       <AuthKeyboardForm>
           <View style={[s.page, split && s.split]}>
             {split && <View style={[s.aside, { backgroundColor: isDark ? '#3E3022' : '#E7D9C2' }]}>
+<<<<<<< HEAD
               <Text style={s.eyebrow}>CENTRALBEACH MIRISSA / STAFF ACCESS</Text>
+=======
+              <Text style={s.eyebrow}>MILA MIRISSA / STAFF ACCESS</Text>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
               <View><View style={s.accent} /><Text style={s.asideTitle}>A warm welcome.{'\n'}A smooth service.</Text><Text style={s.asideBody}>Your restaurant workspace, ready when you are.</Text></View>
               <Text style={s.asideFooter}>THOUGHTFULLY SIMPLE.{'\n'}From the first order to the last guest.</Text>
             </View>}
@@ -37,12 +41,20 @@ export default function AuthFormLayout({ children, padding = 26, onBack, shakeOf
               <Animated.View style={[s.form, { paddingHorizontal: split ? 40 : padding, opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }]}>
                 {onBack && <TouchableOpacity style={s.back} onPress={onBack} accessibilityRole="button" accessibilityLabel="Go back"><Ionicons name="arrow-back" size={21} color={colors.primary} /></TouchableOpacity>}
                 <View style={s.brand}>
+<<<<<<< HEAD
                   <View style={undefined}><Image source={isDark ? require('../assets/images/centralbeach-dark.png') : require('../assets/images/centralbeach-light.png')} style={{ width: 94, height: 94 }} resizeMode="contain" accessible accessibilityLabel="Centralbeach Mirissa" /></View>
+=======
+                  <View style={isDark ? s.logoPlate : undefined}><Image source={require('../assets/images/millamirissa.png')} style={{ width: width < 360 ? 126 : 141, height: 53 }} resizeMode="contain" accessible accessibilityLabel="Mila Mirissa" /></View>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
                   <View style={s.badge}><Text style={s.badgeText}>STAFF ACCESS</Text></View>
                 </View>
                 <View style={s.accent} />
                 <Animated.View style={shakeOffset ? { transform: [{ translateX: shakeOffset }] } : undefined}>{children}</Animated.View>
+<<<<<<< HEAD
                 <Text style={s.footer}>CENTRALBEACH MIRISSA · RESTAURANT WORKSPACE</Text>
+=======
+                <Text style={s.footer}>MILA MIRISSA · RESTAURANT WORKSPACE</Text>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
               </Animated.View>
             </View>
           </View>

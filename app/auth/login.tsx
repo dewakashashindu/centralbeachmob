@@ -628,7 +628,11 @@ export default function LoginScreen() {
       <AuthKeyboardForm>
       <View style={[styles.page, splitLayout && styles.pageSplit]}>
       {splitLayout && <View style={[styles.brandAside, { backgroundColor: isDark ? '#3E3022' : '#E7D9C2' }]}>
+<<<<<<< HEAD
         <Text style={styles.asideEyebrow}>CENTRALBEACH MIRISSA / STAFF ACCESS</Text>
+=======
+        <Text style={styles.asideEyebrow}>MILA MIRISSA / STAFF ACCESS</Text>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
         <View><View style={styles.welcomeAccent} /><Text style={styles.asideTitle}>A warm welcome.{'\n'}A smooth service.</Text>
         <Text style={styles.asideBody}>Your restaurant workspace, ready when you are.</Text></View>
         <Text style={styles.asideFooter}>THOUGHTFULLY SIMPLE.{'\n'}From the first order to the last guest.</Text>
@@ -640,12 +644,21 @@ export default function LoginScreen() {
 
       {/* Same approved preview layout in both modes. */}
       <View style={[styles.darkBrandRow, { marginTop: logoMT }]}>
+<<<<<<< HEAD
         <View style={undefined}>
           <Image
             source={isDark ? require('../../assets/images/centralbeach-dark.png') : require('../../assets/images/centralbeach-light.png')}
             style={{ width: 94, height: 94 }}
             resizeMode="contain"
             accessible accessibilityLabel="Centralbeach Mirissa"
+=======
+        <View style={isDark ? styles.darkLogoPlate : undefined}>
+          <Image
+            source={require('../../assets/images/millamirissa.png')}
+            style={{ width: logoW, height: logoH }}
+            resizeMode="contain"
+            accessible accessibilityLabel="Mila Mirissa"
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
           />
         </View>
         <View style={styles.staffBadge}><Text style={styles.staffBadgeText}>STAFF ACCESS</Text></View>
@@ -868,7 +881,11 @@ export default function LoginScreen() {
         </TouchableOpacity>
       </View>}
 
+<<<<<<< HEAD
       <Text style={styles.loginFooter}>CENTRALBEACH MIRISSA · RESTAURANT WORKSPACE</Text>
+=======
+      <Text style={styles.loginFooter}>MILA MIRISSA · RESTAURANT WORKSPACE</Text>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
       </Animated.View>
       </Animated.View>
       </View>

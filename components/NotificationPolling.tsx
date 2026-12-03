@@ -144,13 +144,21 @@ const configureAndroidChannels = async () => {
   if (Platform.OS !== 'android') return;
   await Promise.all([
     Notifications.setNotificationChannelAsync(ANDROID_SOUND_CHANNEL, {
+<<<<<<< HEAD
       name: 'Centralbeach Mirissa alerts',
+=======
+      name: 'Mila Mirissa alerts',
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
       importance: Notifications.AndroidImportance.MAX,
       sound: NOTIFICATION_SOUND,
       enableVibrate: false,
     }),
     Notifications.setNotificationChannelAsync(ANDROID_SILENT_CHANNEL, {
+<<<<<<< HEAD
       name: 'Centralbeach Mirissa alerts (silent)',
+=======
+      name: 'Mila Mirissa alerts (silent)',
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
       importance: Notifications.AndroidImportance.MAX,
       sound: undefined,
       enableVibrate: false,
@@ -259,7 +267,11 @@ export default function NotificationPolling() {
           if (idNumber <= lastIdRef.current) continue;
 
           const id = String(idNumber);
+<<<<<<< HEAD
           const title = asText(row.Title) || 'Centralbeach Mirissa update';
+=======
+          const title = asText(row.Title) || 'Mila Mirissa update';
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
           const message = asText(row.Message) || 'You have a new notification.';
           receiveNotification({
             id,

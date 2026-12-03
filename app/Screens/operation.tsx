@@ -260,7 +260,11 @@ export default function ModeSelectionScreen() {
               <View style={modeStyles.billArrow}><Ionicons name="arrow-forward" size={17} color={OperationalColors.onPrimary} /></View>
             </TouchableOpacity>
           </View></ModeEntry>
+<<<<<<< HEAD
           <ModeEntry index={6}><View style={modeStyles.footer}><View style={modeStyles.line} /><Text style={modeStyles.footerText}>CENTRALBEACH MIRISSA · MADE FOR SERVICE</Text><View style={modeStyles.line} /></View></ModeEntry>
+=======
+          <ModeEntry index={6}><View style={modeStyles.footer}><View style={modeStyles.line} /><Text style={modeStyles.footerText}>MILA MIRISSA · MADE FOR SERVICE</Text><View style={modeStyles.line} /></View></ModeEntry>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
         </View>
       </ScrollView>
 

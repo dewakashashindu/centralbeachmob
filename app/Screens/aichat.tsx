@@ -476,7 +476,11 @@ export default function AiChat() {
       {/* HEADER */}
       <View style={s.header}>
         <View>
+<<<<<<< HEAD
           <Text style={s.title}>Centralbeach Mirissa AI</Text>
+=======
+          <Text style={s.title}>Mila Mirissa AI</Text>
+>>>>>>> d4af4d387481b8ba07fc617220c88ed403da9485
           <Text style={s.subtitle}>Ask anything about your sales</Text>
         </View>
         {msgs.length > 0 && (
